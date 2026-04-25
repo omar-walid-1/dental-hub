@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental Hub 🦷</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy2: #0f2044;
+    --teal: #00d4aa;
+    --teal2: #00b894;
+    --teal-dim: rgba(0,212,170,0.12);
+    --blue: #0080ff;
+    --white: #f0f4ff;
+    --card: #111d35;
+    --card2: #162040;
+    --border: rgba(0,212,170,0.18);
+    --text: #cdd8f0;
+    --muted: #6b7fa3;
+    --danger: #ff5a5a;
+    --warn: #ffb347;
+    --star: #ffd700;
+    --hist: #a78bfa;
+    --phys: #34d399;
+    --anat: #60a5fa;
+    --bio: #f87171;
+    --dent: #fbbf24;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+    --shadow-teal: 0 0 24px rgba(0,212,170,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--teal2); border-radius: 3px; }
+
+  /* ===== LANDING PAGE ===== */
+  #landing-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 20px;
+  }
+  
+  #landing-page::before {
+    content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,170,0.08) 0%, transparent 70%);
+    top: -200px; right: -100px; pointer-events: none;
+  }
+
+  .hero-logo { font-size: 72px; margin-bottom: 16px; filter: drop-shadow(0 0 16px rgba(0,212,170,0.4)); }
+  .hero-title { font-family: 'Syne', sans-serif; font-size: 56px; font-weight: 800; color: var(--white); letter-spacing: -1px; margin-bottom: 4px; }
+  .hero-title span { color: var(--teal); }
+  .hero-credit { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--muted); letter-spacing: 1px; margin-bottom: 24px; text-transform: uppercase; }
+  .hero-subtitle { font-family: 'Cairo', sans-serif; font-size: 18px; color: var(--text); max-width: 500px; line-height: 1.6; margin-bottom: 40px; }
+
+  /* ===== AUTH PAGE ===== */
+  #auth-page {
+    min-height: 100vh; display: none; align-items: center; justify-content: center;
+    background: var(--navy); position: relative; overflow: hidden;
+  }
+  
+  .auth-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+    padding: 48px 40px; width: 100%; max-width: 420px; position: relative; z-index: 1;
+    box-shadow: var(--shadow), var(--shadow-teal); animation: fadeUp 0.5s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .auth-logo { text-align: center; margin-bottom: 32px; }
+  .auth-logo .logo-icon { font-size: 48px; line-height: 1; display: block; margin-bottom: 8px; filter: drop-shadow(0 0 12px rgba(0,212,170,0.5)); }
+  .auth-logo h1 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--white); letter-spacing: -0.5px; }
+  .auth-logo h1 span { color: var(--teal); }
+  .auth-logo .credit { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; display: block; }
+
+  .auth-tabs { display: flex; gap: 4px; background: var(--navy2); border-radius: var(--radius-sm); padding: 4px; margin-bottom: 28px; }
+  .auth-tab { flex: 1; padding: 10px; text-align: center; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--muted); transition: all 0.25s; font-family: 'Cairo', sans-serif; }
+  .auth-tab.active { background: var(--teal); color: var(--navy); }
+
+  .form-group { margin-bottom: 16px; text-align: right; }
+  .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 6px; font-family: 'Cairo', sans-serif; }
+  .form-group input { width: 100%; padding: 12px 16px; background: var(--navy2); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--white); font-size: 14px; font-family: 'DM Sans', sans-serif; transition: border-color 0.2s; outline: none; text-align: right; }
+  .form-group input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,212,170,0.1); }
+
+  .btn-primary { width: 100%; padding: 14px; background: var(--teal); color: var(--navy); border: none; border-radius: var(--radius-sm); font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Cairo', sans-serif; transition: all 0.25s; margin-top: 8px; }
+  .btn-primary:hover { background: var(--teal2); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,212,170,0.3); }
+
+  .auth-error { background: rgba(255,90,90,0.1); border: 1px solid rgba(255,90,90,0.3); color: var(--danger); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; margin-top: 12px; font-family: 'Cairo', sans-serif; display: none; text-align: center; }
+
+  /* ===== MAIN APP ===== */
+  #app { display: none; }
+
+  /* NAVBAR */
+  .navbar { position: sticky; top: 0; z-index: 100; background: rgba(10,22,40,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .nav-logo span:first-child { font-size: 24px; }
+  .nav-logo .brand { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--white); }
+  .nav-logo .brand em { color: var(--teal); font-style: normal; }
+  .nav-logo .nav-credit { font-size: 9px; color: var(--muted); margin-left: 6px; letter-spacing: 0.5px; }
+
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  
+  .btn-admin { display: none; padding: 8px 16px; background: rgba(255, 215, 0, 0.1); border: 1px solid var(--star); color: var(--star); border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Cairo', sans-serif; transition: all 0.2s; }
+  .btn-admin:hover { background: var(--star); color: var(--navy); }
+
+  .nav-user { display: flex; align-items: center; gap: 10px; background: var(--card2); border: 1px solid var(--border); border-radius: 40px; padding: 6px 14px 6px 6px; cursor: pointer; }
+  .nav-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: var(--navy); font-family: 'Syne', sans-serif; }
+  .nav-username { font-size: 14px; font-weight: 500; color: var(--white); font-family: 'Cairo', sans-serif; direction: rtl; }
+  .btn-logout { padding: 8px 16px; background: transparent; border: 1px solid rgba(255,90,90,0.3); color: var(--danger); border-radius: 8px; font-size: 13px; cursor: pointer; font-family: 'Cairo', sans-serif; }
+
+  /* ===== DASHBOARD ===== */
+  #dashboard-page, #admin-page { max-width: 1200px; margin: 0 auto; padding: 40px 24px; direction: rtl; }
+  .dash-header { margin-bottom: 40px; }
+  .dash-greeting { font-family: 'Cairo', sans-serif; font-size: 14px; color: var(--teal); font-weight: 600; margin-bottom: 6px; }
+  .dash-title { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; color: var(--white); line-height: 1.1; }
+  .dash-subtitle { font-family: 'Cairo', sans-serif; font-size: 15px; color: var(--muted); margin-top: 8px; }
+
+  .subjects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .subject-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; }
+  .subject-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent-color); border-radius: 20px 20px 0 0; }
+  .subject-card:hover { border-color: var(--accent-color); transform: translateY(-4px); box-shadow: var(--shadow); }
+  .subj-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+  .subj-name { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .subj-desc { font-size: 13px; color: var(--muted); line-height: 1.5; font-family: 'Cairo', sans-serif; margin-bottom: 20px; }
+
+  /* ===== SUBJECT PAGE ===== */
+  #subject-page { display: none; direction: rtl; }
+  .subject-header { background: var(--card2); border-bottom: 1px solid var(--border); padding: 24px 40px; }
+  .back-btn { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; cursor: pointer; font-family: 'Cairo', sans-serif; margin-bottom: 16px; background: none; border: none; }
+  .back-btn:hover { color: var(--teal); }
+  .subject-title-row { display: flex; align-items: center; gap: 16px; }
+  .subj-title-icon { font-size: 40px; }
+  .subj-title-info h2 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--white); }
+  .subj-title-info p { font-size: 14px; color: var(--muted); font-family: 'Cairo', sans-serif; }
+
+  /* TABS */
+  .tabs-bar { background: var(--card2); border-bottom: 1px solid var(--border); padding: 0 40px; display: flex; gap: 4px; overflow-x: auto; flex-direction: row-reverse; justify-content: flex-end; }
+  .tab-btn { padding: 16px 20px; border: none; background: none; color: var(--muted); font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'Cairo', sans-serif; border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+  .tab-content { display: none; padding: 40px; max-width: 1100px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  .coming-soon { text-align: center; padding: 48px; font-family: 'Cairo', sans-serif; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); }
+  .coming-soon .cs-icon { font-size: 40px; margin-bottom: 10px; }
+  .coming-soon span { color: var(--teal); font-weight: 600; }
+
+  /* ===== ADMIN PAGE ===== */
+  .admin-section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+  .admin-section h3 { font-family: 'Cairo', sans-serif; color: var(--teal); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+  
+  .user-table { width: 100%; border-collapse: collapse; font-family: 'Cairo', sans-serif; text-align: right; }
+  .user-table th { background: var(--navy2); color: var(--muted); padding: 12px; font-size: 13px; border-bottom: 1px solid var(--border); }
+  .user-table td { padding: 12px; border-bottom: 1px solid var(--navy2); color: var(--white); font-size: 14px; }
+  .btn-action { padding: 6px 12px; border-radius: 6px; font-size: 12px; font-family: 'Cairo', sans-serif; cursor: pointer; border: none; font-weight: 600; }
+  .btn-block { background: rgba(255,90,90,0.1); color: var(--danger); }
+  .btn-unblock { background: rgba(0,212,170,0.1); color: var(--teal); }
+
+  .admin-form-group { margin-bottom: 16px; }
+  .admin-form-group label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 8px; font-family: 'Cairo', sans-serif; }
+  .admin-form-group select, .admin-form-group textarea, .admin-form-group input { width: 100%; padding: 12px; background: var(--navy2); border: 1px solid var(--border); border-radius: 8px; color: var(--white); font-family: 'Cairo', sans-serif; resize: vertical; }
+  
+  .dynamic-content-box { background: var(--navy2); padding: 20px; border-radius: 12px; border-right: 4px solid var(--teal); margin-bottom: 16px; font-family: 'Cairo', sans-serif; line-height: 1.8; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--card2); border: 1px solid var(--teal); color: var(--text); padding: 14px 20px; border-radius: var(--radius-sm); font-family: 'Cairo', sans-serif; font-size: 14px; z-index: 9999; opacity: 0; transform: translateY(10px); transition: all 0.3s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div id="landing-page">
+  <div class="hero-logo">🦷</div>
+  <h1 class="hero-title">Dental <span>Hub</span></h1>
+  <div class="hero-credit">made by omar walid</div>
+  <p class="hero-subtitle">
+    المنصة الأقوى والأشمل لطلبة طب الأسنان. مكان واحد بيجمعلك كل المحاضرات، الشرح، والتدريب العملي بشكل منظم وذكي جداً.
+  </p>
+  <button class="btn-primary" style="max-width:250px; font-size: 16px;" onclick="showAuthPage()">دخول المنصة 🚀</button>
+</div>
+
+<div id="auth-page">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <span class="logo-icon">🦷</span>
+      <h1>Dental <span>Hub</span></h1>
+      <span class="credit">made by omar walid</span>
+    </div>
+
+    <div class="auth-tabs">
+      <div class="auth-tab" onclick="switchAuthTab('register')">حساب جديد</div>
+      <div class="auth-tab active" onclick="switchAuthTab('login')">تسجيل الدخول</div>
+    </div>
+
+    <div id="login-form">
+      <div class="form-group">
+        <label>الرقم الجامعي (ID)</label>
+        <input type="text" id="login-id" placeholder="اكتب الـ ID بتاعك...">
+      </div>
+      <div class="form-group">
+        <label>كلمة السر</label>
+        <input type="password" id="login-pass" placeholder="••••••••">
+      </div>
+      <button class="btn-primary" onclick="login()">دخول ←</button>
+      <div class="auth-error" id="login-error"></div>
+    </div>
+
+    <div id="register-form" style="display:none">
+      <div class="form-group">
+        <label>الاسم</label>
+        <input type="text" id="reg-name" placeholder="اسمك ثلاثي">
+      </div>
+      <div class="form-group">
+        <label>الرقم الجامعي (ID)</label>
+        <input type="text" id="reg-id" placeholder="مثال: 200068478">
+      </div>
+      <div class="form-group">
+        <label>كلمة السر</label>
+        <input type="password" id="reg-pass" placeholder="6 أحرف على الأقل">
+      </div>
+      <button class="btn-primary" onclick="register()">إنشاء الحساب →</button>
+      <div class="auth-error" id="reg-error"></div>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <nav class="navbar">
+    <div class="nav-logo" onclick="goHome()">
+      <span>🦷</span>
+      <span class="brand">Dental <em>Hub</em></span>
+      <span class="nav-credit">by omar</span>
+    </div>
+    <div class="nav-right">
+      <button class="btn-admin" id="btn-admin" onclick="showAdmin()">لوحة التحكم 👑</button>
+      <div class="nav-user">
+        <span class="nav-username" id="nav-username">طالب</span>
+        <div class="nav-avatar" id="nav-avatar">?</div>
+      </div>
+      <button class="btn-logout" onclick="logout()">خروج</button>
+    </div>
+  </nav>
+
+  <div id="dashboard-page">
+    <div class="dash-header">
+      <div class="dash-greeting">مرحباً يا <span id="dash-name">طالب</span> 👋</div>
+      <h1 class="dash-title">المواد الدراسية</h1>
+      <p class="dash-subtitle">اختار الماده اللي عايز تذاكرها النهارده واستعد للـ A+ 💪</p>
+    </div>
+    <div class="subjects-grid" id="subjects-grid"></div>
+  </div>
+
+  <div id="admin-page" style="display: none;">
+    <div class="dash-header">
+      <h1 class="dash-title">لوحة تحكم الأدمن 👑</h1>
+      <p class="dash-subtitle">من هنا تقدر تدير المستخدمين وتضيف محتوى لأي مادة.</p>
+    </div>
+
+    <div class="admin-section">
+      <h3>👥 إدارة المستخدمين (الدفعة)</h3>
+      <table class="user-table">
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th>الـ ID</th>
+            <th>الحالة</th>
+            <th>الإجراء</th>
+          </tr>
+        </thead>
+        <tbody id="admin-users-list">
+          </tbody>
+      </table>
+    </div>
+
+    <div class="admin-section">
+      <h3>📝 إضافة محتوى جديد</h3>
+      <div class="admin-form-group">
+        <label>المادة</label>
+        <select id="admin-subj-select">
+          <option value="histology">الهستولوجي (Histology)</option>
+          <option value="physiology">الفيزيولوجي (Physiology)</option>
+          <option value="anatomy">التشريح (Anatomy)</option>
+          <option value="biochemistry">الكيمياء الحيوية (Biochem)</option>
+          <option value="dentition">التسنين (Dentition)</option>
+        </select>
+      </div>
+      <div class="admin-form-group">
+        <label>القسم</label>
+        <select id="admin-tab-select">
+          <option value="lectures">المحاضرات (Lectures)</option>
+          <option value="practice">العملي (Practice)</option>
+        </select>
+      </div>
+      <div class="admin-form-group">
+        <label>عنوان الدرس / المحتوى</label>
+        <input type="text" id="admin-content-title" placeholder="مثال: Chapter 1 Summary">
+      </div>
+      <div class="admin-form-group">
+        <label>محتوى الدرس (شرح أو لينكات)</label>
+        <textarea id="admin-content-body" rows="5" placeholder="اكتب الشرح هنا..."></textarea>
+      </div>
+      <button class="btn-primary" style="width: auto; padding: 10px 24px;" onclick="addAdminContent()">إضافة المحتوى ✅</button>
+    </div>
+  </div>
+
+  <div id="subject-page">
+    <div class="subject-header">
+      <button class="back-btn" onclick="goHome()">← الرجوع للمواد</button>
+      <div class="subject-title-row">
+        <span class="subj-title-icon" id="subj-icon-title"></span>
+        <div class="subj-title-info">
+          <h2 id="subj-page-name"></h2>
+          <p id="subj-page-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button class="tab-btn active" onclick="switchTab('lectures', this)">📺 المحاضرات</button>
+      <button class="tab-btn" onclick="switchTab('practice', this)">🛠️ العملي</button>
+      <button class="tab-btn" onclick="switchTab('explanation', this)">📖 الشرح التفصيلي</button>
+      <button class="tab-btn" onclick="switchTab('qbank', this)">❓ بنك الأسئلة</button>
+    </div>
+
+    <div id="tab-lectures" class="tab-content active">
+      <div id="lectures-content"></div>
+    </div>
+
+    <div id="tab-practice" class="tab-content">
+      <div id="practice-content"></div>
+    </div>
+
+    <div id="tab-explanation" class="tab-content">
+      <div id="explanation-content"></div>
+    </div>
+
+    <div id="tab-qbank" class="tab-content">
+      <div id="qbank-content"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// ADMIN ID & VALID IDs (From the PDF)
+// ============================================================
+const ADMIN_ID = '200068478';
+
+// Extracted base on the provided PDF format. Using regex to grab all 200xxxxxx.
+const PDF_RAW_TEXT = `
+200036948 200038436 200045438 200054677 200054998 200055004 200058373 200058748 200059526 200060682 200061646 200062094 200063948 200064889 200064922 200065391 200065394 200065396 200065397 200065400 200065550 200065573 200065585 200065713 200065714 200065748 200065803 200065805 200065831 200065833 200065834 200065918 200065976 200065979 200066045 200066046 200066048 200066049 200066050 200066084 200066086 200066087 200066088 200066145 200066146 200066150 200066153 200066158 200066159 200066305 200066306 200066308 200066309 200066311 200066312 200066313 200066514 200066517 200066523 200066526 200066527 200066531 200066535 200066536 200066538 200066539 200066656 200066748 200066749 200066751 200066753 200066754 200066758 200066761 200066762 200066765 200066767 200066932 200066948 200066999 200067026 200067029 200067030 200067206 200067222 200067223 200067224 200067227 200067228 200067337 200067338 200067341 200067343 200067345 200067346 200067347 200067378 200067397 200067398 200067515 200067536 200067539 200067600 200067615 200067617 200067623 200067629 200067631 200067633 200067647 200067659 200067666 200067670 200067674 200067676 200067688 200067694 200067707 200067711 200067715 200067719 200067725 200068426 200068428 200068475 200068486 200068495 200068895 200068953 200068954 200068974 200069704 200069706 200069707 200069708 200069712 200069714 200069721 200069729 200069731 200069734 200069737 200069741 200069742 200069744 200069749 200069756 200069758 200069764 200069765 200069769 200069772 200069777 200070278 200070280 200070286 200070393 200070453 200070538 200070543 200070544 200070580 200070686 200070733 200070734 200070747 200070860 200070860 200070863 200070868 200070869 200070875 200071144 200071146 200071150 200071151 200071152 200071153 200071154 200071160 200071161 200071314 200071440 200071450 200071454 200071460 200071468 200071473 200071479 200071486 200071499 200071504 200071511 200071525 200071533 200071543 200071555 200071561 200071563 200071566 200071567 200071571 200071575 200071585 200071587 200071591 200071593 200071597 200071599 200071601 200071603 200071606 200071607 200071610 200071612 200071616 200071619 200071622 200071628 200071630 200071633 200071635 200071637 200071639 200071643 200071645 200071647 200071651 200071653 200071655 200071657 200071660 200071670 200071678 200071685 200071687 200071689 200071695 200071696 200071704 200071706 200071709 200071716 200071722 200071724 200071727 200071729 200071731 200071732 200071736 200071738 200071740 200071742 200071744 200071751 200071753 200071755 200071758 200071760 200071764 200071766 200071768 200071772 200071776 200071779 200071787 200071789 200071803 200071807 200071809 200071813 200071817 200071819 200072233 200073496 200073532 200073560 200074060 200074061 200074064 200074067 200074074 200074078 200074080 200074090 200074091 200074092 200074094 200074101 200074103 200074104 200074105 200074107 200074131 200074287 200074330 200074332 200074333 200074335 200074336 200074348 200074349 200074350 200074355 200074356 200074505 200074542 200074551 200074608 200074612 200074613 200074614 200074621 200074624 200074629 200074630 200074632 200074634 200074636 200074637 200074641 200074644 200074718 200074723 200074724 200074727 200074731 200074790 200074792 200074909 200074911 200075294 200075297 200075298 200075299 200075301 200075303 200075306 200075308 200075309 200075310 200075311 200075315 200075355 200075357 200075358 200075360 200075361 200075362 200075386 200075388 200075391 200075392 200075393 200075394 200075395 200075398 200075403 200075404 200075405 200075410 200075412 200075415 200075417 200075420 200075634 200075638 200075639 200075640 200075644 200075645 200075646 200075647 200075651 200076130 200076199 200076200 200076210 200076217 200076255 200076276 200076280 200076282 200076552 200076554 200076857 200076985 200077555 200077556 200077561 200077565 200077582 200077583 200077584 200077585 200078083 200078089 200078107 200078110 200078474 200078752 200078756 200078765 200078769 200078772 200078773 200079132 200079139 200079211 200079319 200079325 200079327 200079328 200079332 200079334 200079335 200079338 200079584 200079594 200079708 200079717 200079720 200079730 200080080 200080094 200080100 200080104 200080110 200080114 200080116 200080124 200080129 200080131 200080689 200080691 200080692 200080696 200080715 200080724 200081248 200081250 200081258 200081268 200081270 200081291 200081292 200081294 200081296 200081302 200081307 200081310 200081312 200081315 200081317 200081327 200081328 200081886 200081889 200081894 200081898 200081901 200081906 200081910 200081916 200081921 200081922 200081924 200081925 200081926 200081929 200081933 200082190 200082192 200082433 200082527 200082529 200082713 200083336 200083350 200083429 200083433 200083456 200083463 200083464 200083540 200083636 200083680 200083694 200083723 200083829 200083831 200083835 200083836 200083842 200083921 200084182 200084185 200084188 200084201 200084214 200084219 200084548 200084589 200084620 200085150 200085162 200085293 200085312 200085354 200086019 200086021 200086027 200086148 200086332 200086337 200086575 200086610 200086613 200086680 200086738 200086841 200086844 200086996 200087086 200087201 200087336 200087356 200087387 200088356 200088358 200098974 200038108 200043131 200048586 200050654 200061637 200065399 200065518 200065543 200065806 200065832 200065913 200065919 200066019 200066144 200066151 200066302 200066516 200066528 200066532 200066743 200066752 200066757 200066764 200066946 200067226 200067533 200067589 200067596 200067607 200067611 200067627 200067639 200067641 200067643 200067649 200067657 200067667 200067686 200067692 200067703 200067705 200067721 200068425 200068429 200068430 200068463 200068472 200068478 200068489 200068492 200068692 200068921 200068952 200069710 200069716 200069718 200069723 200069727 200069736 200069748 200069752 200069766 200069767 200069770 200070277 200070452 200070581 200070605 200070687 200070735 200070862 200070864 200070865 200070870 200070871 200070877 200071147 200071155 200071157 200071158 200071159 200071164 200071329 200071452 200071466 200071497 200071508 200071510 200071539 200071541 200071549 200071551 200071573 200071579 200071641 200071659 200071662 200071700 200071710 200071718 200071721 200071734 200071749 200071757 200071762 200071774 200071781 200071783 200071791 200071799 200071805 200071815 200074066 200074072 200074073 200074076 200074081 200074082 200074095 200074096 200074291 200074326 200074339 200074344 200074346 200074347 200074617 200074619 200074623 200074626 200074642 200074643 200074645 200074647 200074711 200074713 200074722 200074725 200074726 200074730 200074910 200075291 200075293 200075342 200075382 200075385 200075396 200075407 200075413 200075414 200075423 200075424 200075630 200075632 200075635 200075648 200075649 200075650 200075652 200075807 200076198 200076212 200076262 200076277 200076281 200076283 200076377 200076557 200076558 200077569 200078095 200078098 200078220 200078753 200078761 200078768 200078894 200079322 200079713 200079716 200079726 200079914 200080096 200080108 200080122 200080126 200080127 200080702 200080714 200080719 200080723 200081282 200081293 200081324 200081333 200081893 200081896 200081904 200081919 200082077 200082186 200083322 200083419 200083424 200083427 200083431 200083432 200083454 200083466 200083520 200083720 200083933 200084179 200084194 200084200 200084206 200084510 200084588 200084747 200085119 200086024 200086029 200086277 200086935 200088527
+`;
+// Extracting all valid IDs
+const VALID_IDS = PDF_RAW_TEXT.match(/2000\d{5}/g) || [];
+// Add Admin explicitly just in case
+if(!VALID_IDS.includes(ADMIN_ID)) VALID_IDS.push(ADMIN_ID);
+
+
+// ============================================================
+// DATA STORE
+// ============================================================
+const SUBJECTS = [
+  { id: 'histology', name: 'Histology', nameAr: 'الهستولوجي', icon: '🔬', color: '#a78bfa' },
+  { id: 'physiology', name: 'Physiology', nameAr: 'الفيزيولوجي', icon: '❤️', color: '#34d399' },
+  { id: 'anatomy', name: 'Anatomy', nameAr: 'التشريح', icon: '🦷', color: '#60a5fa' },
+  { id: 'biochemistry', name: 'Biochemistry', nameAr: 'الكيمياء الحيوية', icon: '🧬', color: '#f87171' },
+  { id: 'dentition', name: 'Dentition', nameAr: 'التسنين', icon: '😁', color: '#fbbf24' }
+];
+
+// Content Store for Admin Dynamically added stuff
+function getCustomContent() {
+  return JSON.parse(localStorage.getItem('dh_custom_content') || '{"lectures":{}, "practice":{}}');
+}
+
+function saveCustomContent(content) {
+  localStorage.setItem('dh_custom_content', JSON.stringify(content));
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let currentUser = null;
+let currentSubject = null;
+
+// ============================================================
+// APP NAVIGATION
+// ============================================================
+function showAuthPage() {
+  document.getElementById('landing-page').style.display = 'none';
+  document.getElementById('auth-page').style.display = 'flex';
+}
+
+function switchAuthTab(tab) {
+  document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+  document.querySelectorAll('.auth-tab').forEach((t, i) => {
+    t.classList.toggle('active', (i === 1 && tab === 'login') || (i === 0 && tab === 'register'));
+  });
+}
+
+// ============================================================
+// AUTH FUNCTIONS
+// ============================================================
+function getUsers() {
+  return JSON.parse(localStorage.getItem('dh_users') || '[]');
+}
+
+function saveUsers(users) {
+  localStorage.setItem('dh_users', JSON.stringify(users));
+}
+
+function register() {
+  const name = document.getElementById('reg-name').value.trim();
+  const id = document.getElementById('reg-id').value.trim();
+  const pass = document.getElementById('reg-pass').value;
+  const errEl = document.getElementById('reg-error');
+
+  if (!name || !id || !pass) { showError(errEl, 'كمل كل الخانات الأول!'); return; }
+  if (pass.length < 6) { showError(errEl, 'كلمة السر لازم تكون 6 حروف أو أكتر!'); return; }
+
+  if (!VALID_IDS.includes(id)) {
+    showError(errEl, 'الـ ID ده مش موجود في كشوفات الدفعة! اتأكد من الرقم.');
+    return;
+  }
+
+  const users = getUsers();
+  if (users.find(u => u.id === id)) { showError(errEl, 'الحساب ده متسجل قبل كده، اعمل تسجيل دخول!'); return; }
+
+  const user = { id, name, pass, isAdmin: id === ADMIN_ID, blocked: false };
+  users.push(user);
+  saveUsers(users);
+  loginUser(user);
+}
+
+function login() {
+  const id = document.getElementById('login-id').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-error');
+
+  if (!id || !pass) { showError(errEl, 'اكتب الـ ID وكلمة السر!'); return; }
+
+  const users = getUsers();
+  const user = users.find(u => u.id === id && u.pass === pass);
+
+  if (!user) { showError(errEl, 'الـ ID أو كلمة السر غلط!'); return; }
+  if (user.blocked) { showError(errEl, 'للأسف، الأكونت بتاعك معموله بلوك. راجع الأدمن.'); return; }
+  
+  // Make sure admin flag is set properly
+  if(user.id === ADMIN_ID) user.isAdmin = true;
+
+  loginUser(user);
+}
+
+function loginUser(user) {
+  currentUser = user;
+  localStorage.setItem('dh_session', JSON.stringify(user));
+  showApp();
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem('dh_session');
+  document.getElementById('landing-page').style.display = 'flex';
+  document.getElementById('auth-page').style.display = 'none';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('admin-page').style.display = 'none';
+}
+
+function showError(el, msg) {
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 3000);
+}
+
+function showApp() {
+  document.getElementById('landing-page').style.display = 'none';
+  document.getElementById('auth-page').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+
+  document.getElementById('nav-avatar').textContent = currentUser.name[0].toUpperCase();
+  document.getElementById('nav-username').textContent = currentUser.name.split(' ')[0];
+  document.getElementById('dash-name').textContent = currentUser.name.split(' ')[0];
+
+  if (currentUser.isAdmin) {
+    document.getElementById('btn-admin').style.display = 'block';
+  } else {
+    document.getElementById('btn-admin').style.display = 'none';
+  }
+
+  goHome();
+}
+
+function goHome() {
+  document.getElementById('dashboard-page').style.display = 'block';
+  document.getElementById('subject-page').style.display = 'none';
+  document.getElementById('admin-page').style.display = 'none';
+  
+  const grid = document.getElementById('subjects-grid');
+  grid.innerHTML = '';
+
+  SUBJECTS.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'subject-card';
+    card.style.setProperty('--accent-color', s.color);
+    card.innerHTML = `
+      <span class="subj-icon">${s.icon}</span>
+      <div class="subj-name">${s.name}</div>
+      <div class="subj-desc">${s.nameAr}</div>
+    `;
+    card.onclick = () => openSubject(s.id);
+    grid.appendChild(card);
+  });
+}
+
+function openSubject(id) {
+  currentSubject = SUBJECTS.find(s => s.id === id);
+  if (!currentSubject) return;
+
+  document.getElementById('dashboard-page').style.display = 'none';
+  document.getElementById('admin-page').style.display = 'none';
+  document.getElementById('subject-page').style.display = 'block';
+
+  document.getElementById('subj-icon-title').textContent = currentSubject.icon;
+  document.getElementById('subj-page-name').textContent = currentSubject.name;
+  document.getElementById('subj-page-desc').textContent = currentSubject.nameAr;
+
+  switchTab('lectures', document.querySelector('.tab-btn'));
+  renderDynamicTab('lectures');
+  renderDynamicTab('practice');
+}
+
+// ============================================================
+// TAB SWITCHER & RENDER
+// ============================================================
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function renderDynamicTab(tabName) {
+  const el = document.getElementById(`${tabName}-content`);
+  const allContent = getCustomContent();
+  const subjContent = allContent[tabName] ? allContent[tabName][currentSubject.id] : [];
+
+  if (!subjContent || subjContent.length === 0) {
+    el.innerHTML = `<div class="coming-soon"><div class="cs-icon">${tabName === 'lectures' ? '📺' : '🛠️'}</div><p>المحتوى هيتضاف هنا قريباً عن طريق الأدمن 🔜</p></div>`;
+    return;
+  }
+
+  let html = '';
+  subjContent.forEach(item => {
+    html += `
+      <div class="dynamic-content-box">
+        <h3 style="color:var(--white); margin-bottom:12px; font-family:'Syne',sans-serif;">📌 ${item.title}</h3>
+        <div style="color:var(--text); white-space: pre-wrap;">${item.body}</div>
+      </div>
+    `;
+  });
+  el.innerHTML = html;
+}
+
+// ============================================================
+// ADMIN PANEL FUNCTIONS
+// ============================================================
+function showAdmin() {
+  if (!currentUser.isAdmin) return;
+  document.getElementById('dashboard-page').style.display = 'none';
+  document.getElementById('subject-page').style.display = 'none';
+  document.getElementById('admin-page').style.display = 'block';
+  
+  renderAdminUsers();
+}
+
+function renderAdminUsers() {
+  const users = getUsers();
+  const tbody = document.getElementById('admin-users-list');
+  tbody.innerHTML = '';
+  
+  users.forEach(u => {
+    if(u.isAdmin) return; // Don't show admin in the block list
+    
+    tbody.innerHTML += `
+      <tr>
+        <td>${u.name}</td>
+        <td>${u.id}</td>
+        <td>${u.blocked ? '<span style="color:var(--danger)">متبلك 🚫</span>' : '<span style="color:var(--teal)">نشط ✅</span>'}</td>
+        <td>
+          ${u.blocked 
+            ? `<button class="btn-action btn-unblock" onclick="toggleBlock('${u.id}', false)">شيل البلوك</button>`
+            : `<button class="btn-action btn-block" onclick="toggleBlock('${u.id}', true)">اعمل بلوك</button>`
+          }
+        </td>
+      </tr>
+    `;
+  });
+}
+
+function toggleBlock(id, status) {
+  const users = getUsers();
+  const user = users.find(u => u.id === id);
+  if(user) {
+    user.blocked = status;
+    saveUsers(users);
+    renderAdminUsers();
+    showToast(status ? 'تم حظر الطالب بنجاح' : 'تم فك الحظر عن الطالب');
+  }
+}
+
+function addAdminContent() {
+  const subjId = document.getElementById('admin-subj-select').value;
+  const tabId = document.getElementById('admin-tab-select').value;
+  const title = document.getElementById('admin-content-title').value.trim();
+  const body = document.getElementById('admin-content-body').value.trim();
+
+  if(!title || !body) { showToast('اكتب العنوان والمحتوى الأول!'); return; }
+
+  const contentStore = getCustomContent();
+  if(!contentStore[tabId]) contentStore[tabId] = {};
+  if(!contentStore[tabId][subjId]) contentStore[tabId][subjId] = [];
+
+  contentStore[tabId][subjId].push({ title, body });
+  saveCustomContent(contentStore);
+
+  document.getElementById('admin-content-title').value = '';
+  document.getElementById('admin-content-body').value = '';
+  showToast('تمت إضافة المحتوى بنجاح! 🚀');
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+(function init() {
+  const session = localStorage.getItem('dh_session');
+  if (session) {
+    try {
+      const user = JSON.parse(session);
+      const users = getUsers();
+      const fresh = users.find(u => u.id === user.id);
+      
+      if (fresh) { 
+        if(fresh.blocked) {
+          logout();
+          return;
+        }
+        // Restore admin rights if needed
+        if(fresh.id === ADMIN_ID) fresh.isAdmin = true;
+        loginUser(fresh); 
+        return; 
+      }
+    } catch(e) {}
+  }
+})();
+</script>
+</body>
+</html>
